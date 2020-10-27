@@ -1,3 +1,3 @@
 Welcome to the vsw wiki!
 
-* Meeting Agendas/Minutes
+* [Meeting Agendas/Minutes](minutes.md)
