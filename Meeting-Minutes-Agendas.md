@@ -1,3 +1,4 @@
+* [Weekly 2021-01-05](https://github.com/verifiablesoftware/vsw/wiki/Weekly-2021-01-05)
 * [Weekly 2020-12-22](https://github.com/verifiablesoftware/vsw/wiki/Weekly-2020-12-22)
 * [Weekly 2020-12-15](Weekly-2020-12-15)
 * [Weekly 2020-12-08](Weekly-2020-12-08)
