@@ -14,7 +14,7 @@ Each test script needs to start with the following two lines to enable some help
 
 `#!/bin/bash`
 
-`source $(dirname )/functions`
+`source $(dirname $0)/functions`
 
 ## Tip: running commands with timeout
 
