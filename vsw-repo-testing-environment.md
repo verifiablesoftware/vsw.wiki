@@ -24,7 +24,7 @@ If a command in a test script seems to get stuck, you can get around it in two w
 
 This only works for commands that are not internal to the Bash shell, and it also seems to get stuck itself from time to time, so there's a workaround helper function, **waitfor**. Here's an example of using it:
 
-`RESPONSE="$(test-command)" &`
+`test-command &`
 
 `waitfor 60 $! || fail "command timed out, error $?"`
 
