@@ -18,9 +18,7 @@ We create two repositories, vsw-repo-repository and vsw-repo-dev-repository for 
 
 # Create an ECS Cluster
 
-We create a cluster named vsw-cluster.
-
-TODO: add specific steps for creating the cluster.
+We create a cluster named vsw-cluster, type ec2.
 
 # Create a Service
 
@@ -34,8 +32,6 @@ We will create two services, vsw-service and vsw-service-dev, for long term "pro
 # Create an Instance
 
 We create a server instance of type t2.small that has enough resources (1 CPU core, 2 GB RAM and 30 GB disk) for our use, and attach it to our cluster.
-
-TODO: add specific steps for creating the instance.
 
 # Create a Deployment Task Definition
 
@@ -84,9 +80,13 @@ Here's a task definition template. Items within < > are to be replaced with actu
         "pidMode": null
     }
 
-We create two task definitions, one for deploying a stable version and one for the most recent developer version. These files are named task-definition.json and task-definition-dev.json, and they're located in the root directory of the code repository.
+We create two task definitions, one for deploying a stable version and one for the most recent developer version. These files are named task-definition.json and task-definition-dev.json, and they're located in the root directory of the code repository. The differences between the two are the persistent volume name (wallet-stable vs wallet-dev), the image repository path and the task definition family name (vsw-repo-task-definition vs vsw-repo-task-definition-dev).
 
-TODO: add persistent storage mapping and correct network port mappings.
+For keeping wallet data across restarts and updates, we create two persistent volumes, one for the stable version and one for development builds and testing.
+
+Note, we use host mode networking to avoid tweaking Docker container network mapping parameters.
+
+
 
 # Add IAM User Credentials to GitHub Secrets
 
@@ -99,7 +99,7 @@ As an admin user, add your IAM user key ID and secret key to the repository's se
 
 The action scripts, in YAML format, are located in the path .github/workflows/ and will specify the exact steps taken to pull code, test it, package it into a Docker image, push it to the ECR we've created and finally deploy it to our server instance.
 
-For now we have two scripts, main.yml and dev.yml for stable and devel branches. Currently the differences between the two are
+We have two scripts, main.yml and dev.yml for stable and devel branches. Currently the differences between the two are
 
 * the first is triggered by pushing to the master branch and the second by pushing to any other branch
 * the first pushes the created Docker image to vsw-repo-repository, the second to vsw-repo-dev-repository
