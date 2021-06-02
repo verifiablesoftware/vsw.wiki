@@ -43,7 +43,6 @@ A Task Definition is a file in the code repository that instructs AWS how and wh
 
 Here's a task definition template. Items within < > are to be replaced with actual values.
 
-
     {
         "requiresCompatibilities": [
                 "EC2"
@@ -54,11 +53,28 @@ Here's a task definition template. Items within < > are to be replaced with actu
                         "name": "<IMAGE-NAME>",
                         "image": "<IAM-USER>.ecr.<REGION-ID>.amazonaws.com/<REPO-NAME>/<IMAGE-NAME>:latest",
                         "resourceRequirements": null,
-                        "essential": true
+                        "essential": true,
+                        "mountPoints": [
+                                {
+                                        "sourceVolume": "wallet-stable",
+                                        "containerPath": "/home/indy/.indy_client",
+                                        "readOnly": false
+                                }
+                        ]
+                }
+        ],
+        "volumes": [
+                {
+                        "name": "wallet-stable",
+                        "dockerVolumeConfiguration": {
+                                "scope": "shared",
+                                "autoprovision": true,
+                                "driver": "local"
+                        }
                 }
         ],
         "volumes": [],
-        "networkMode": "bridge",
+        "networkMode": "host",
         "memory": "512",
         "cpu": "256",
         "executionRoleArn": "arn:aws:iam::<IAM-USER>:role/ecsTaskExecutionRole",
