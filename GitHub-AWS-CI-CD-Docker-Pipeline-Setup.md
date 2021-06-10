@@ -22,6 +22,8 @@ We create a cluster named vsw-cluster, type ec2.
 
 # Create a Service
 
+Note: Create Task Definition first. It is required for creating services.
+
 We will create two services, vsw-service and vsw-service-dev, for long term "production" instance and a devel instance to which we'll deploy versions pushed into branches other than master/main. We also need a service named vsw-service-tails for the tails component of the service.
 
 When you click on the cluster name on the ECS main page, you'll get some basic information about the cluster. Under it there are tabs called Services, Tasks, ECS instances, etc. Click the Services tab if it's not already active, and underneath it you'll find the Create button. For each services, enter the following values:
