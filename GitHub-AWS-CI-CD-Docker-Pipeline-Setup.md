@@ -16,6 +16,26 @@ URI: `<IAM-USER>.dkr.ecr.<REGION-ID>.amazonaws.com/<REPO-NAME>`
 
 We create two repositories, vsw-repo-repository and vsw-repo-dev-repository for stable ("production") and development versions.
 
+## Build initial images
+
+We're about to setup a cluster and services to run in it. To be able to setup the services, we need to have an already built Docker image in each of our ECR repositories, so let's build those initial images first.
+
+In the directory containing the contents of vsw-repo, we'll build the images. To tag the images properly, we first need to get the image repository URI's from our Amazon ECR web page and use them in the commands below:
+
+    $ docker build -t <IAM_USER>.dkr.ecr.<REGION_ID>.amazonaws.com/vsw-repo-dev-repository:0.0.1 -f ./Dockerfile.dev .
+    $ docker build -t <IAM_USER>.dkr.ecr.<REGION_ID>.amazonaws.com/vsw-repo-repository:0.0.1 -f ./Dockerfile .
+
+## Populate the container repositories
+
+Then we login to ECR for pushing the created containers into the registries. This step requires us to have the AWS CLI tool installed and configured with our IAM user ID and region.
+
+    $ aws ecr get-login-password --region <REGION_ID> | docker login --password-stdin -u AWS https://<IAM_USER>.dkr.ecr.<REGION_ID>.amazonaws.com
+
+    $ docker push <IAM_USER>.dkr.ecr.<REGION_ID>.amazonaws.com/vsw-repo-dev-repository:0.0.1
+    $ docker push <IAM_USER>.dkr.ecr.<REGION_ID>.amazonaws.com/vsw-repo-repository:0.0.1
+
+Now, we're ready to proceed.
+
 # Create an ECS Cluster
 
 We create a cluster named vsw-cluster, type ec2.
